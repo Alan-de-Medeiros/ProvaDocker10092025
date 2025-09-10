@@ -1,0 +1,58 @@
+
+C:\Users\alan_de-medeiros
+λ docker ps
+CONTAINER ID   IMAGE                   COMMAND                  CREATED         STATUS          PORTS
+                            NAMES
+5be37f2050cf   nginx                   "/docker-entrypoint.…"   9 minutes ago   Up 9 minutes    80/tcp, 0.0.0.0:3000->0/tcp                      bold_proskuriakova
+e4d198b221c5   mongo:latest            "docker-entrypoint.s…"   47 hours ago    Up 27 minutes   0.0.0.0:27018->27017/tcp                         mongo
+4b51280ffc38   eclipse-mosquitto:2     "/docker-entrypoint.…"   47 hours ago    Up 27 minutes   0.0.0.0:1883->1883/tcp, 0.0.0.0:9001->9001/tcp   mosquitto
+8c8608c7bffb   emqx/mqttx-web:latest   "docker-entrypoint.s…"   47 hours ago    Up 27 minutes   0.0.0.0:8081->80/tcp
+                            mqttx-web
+
+C:\Users\alan_de-medeiros
+λ docker stop e4
+e4
+
+C:\Users\alan_de-medeiros
+λ docker run -d -p 3000:80 nginx
+56b8ee2b31b3f5a849cb8cfe86519eb4bc30577e7d9416b3f5437ec5ba40357d
+docker: Error response from daemon: driver failed programming external connectivity on endpoint hungry_neumann (d501d2b8ce50a14af450478ad0ce3b3893ef0f7d3d9d2b78001df0bb5d5b1053): Bind for 0.0.0.0:3000 failed: port is already allocated.
+
+C:\Users\alan_de-medeiros
+λ docker ps -a
+CONTAINER ID   IMAGE                     COMMAND                  CREATED              STATUS
+PORTS                                            NAMES
+56b8ee2b31b3   nginx                     "/docker-entrypoint.…"   8 seconds ago        Created
+                                                 hungry_neumann
+43ec615a39f3   node                      "docker-entrypoint.s…"   About a minute ago   Exited (0) 53 seconds ago
+                                                 cranky_poitras
+5be37f2050cf   nginx                     "/docker-entrypoint.…"   10 minutes ago       Up 10 minutes
+80/tcp, 0.0.0.0:3000->0/tcp                      bold_proskuriakova
+a0b15e8cda0c   nginx                     "/docker-entrypoint.…"   14 minutes ago       Exited (0) 10 minutes ago
+                                                 unruffled_darwin
+f8b9a7a48ee6   node                      "docker-entrypoint.s…"   24 minutes ago       Exited (0) 24 minutes ago
+                                                 inspiring_meninsky
+ffc877cef964   nodered/node-red:latest   "./entrypoint.sh"        47 hours ago         Exited (143) 27 minutes ago
+                                                 nodered
+c12201a43c76   postgres:latest           "docker-entrypoint.s…"   47 hours ago         Exited (0) 15 minutes ago
+                                                 postgres
+e4d198b221c5   mongo:latest              "docker-entrypoint.s…"   47 hours ago         Exited (0) 16 seconds ago
+                                                 mongo
+4b51280ffc38   eclipse-mosquitto:2       "/docker-entrypoint.…"   47 hours ago         Up 28 minutes
+0.0.0.0:1883->1883/tcp, 0.0.0.0:9001->9001/tcp   mosquitto
+8c8608c7bffb   emqx/mqttx-web:latest     "docker-entrypoint.s…"   47 hours ago         Up 28 minutes
+0.0.0.0:8081->80/tcp                             mqttx-web
+
+C:\Users\alan_de-medeiros
+λ docker run -it node
+Welcome to Node.js v24.7.0.
+Type ".help" for more information.
+> console.log(5+5);
+10
+undefined
+>
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+>
+
+C:\Users\alan_de-medeiros
+λ
